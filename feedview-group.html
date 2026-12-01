@@ -543,6 +543,11 @@ a.qm-item, a.qm-item:visited { color: #fff; }
 .qm-link { flex: none; width: 4.25rem; margin: 0; padding: 0; border: 0; border-left: 1px solid rgba(255,255,255,.25); background: rgba(0,0,0,.18); color: #fff; font: 700 .8125rem/1.2 'DM Sans', Arial, sans-serif; cursor: pointer; }
 .qm-link:hover { background: rgba(0,0,0,.34); }
 .qm-link.is-copied { background: #15803d; }
+.qm-fullguide { flex: none; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-top: 1px solid #e6e8eb; background: #faf8ff; }
+.qm-row--full { background: #b42323; }
+.qm-row--full:hover, .qm-row--full:focus-within { background: #8e1b1b; }
+.qm-row--full .qm-item { padding: 7px 12px; font-size: .9375rem; }
+.qm-row--full .qm-link { width: 5.5rem; }
 .qm-foot { flex: none; display: flex; justify-content: flex-end; padding: 8px 14px 10px; border-top: 1px solid #e6e8eb; }
 .qm-foot button { padding: 4px 2px; border: 0; background: transparent; color: #5b3fa6; font: 700 .875rem/1.2 'DM Sans', Arial, sans-serif; text-decoration: underline; cursor: pointer; }
 .qm-hbtn:focus-visible, .qm-foot button:focus-visible, .qm-barbtn:focus-visible, .lrow-copy:focus-visible { outline: 3px solid #312e81; outline-offset: 2px; }
@@ -559,7 +564,7 @@ a.qm-item, a.qm-item:visited { color: #fff; }
 @media (max-width: 1000px) { body.on-menu .home-wrap { padding: 52px 12px 12px; } .mp-screen { display: none; } .qm-panel { flex: 1 1 auto; max-width: 34rem; } }
 @media (max-width: 600px) { .lrow-copy { display: none; } }
 html.d-hc .qm-panel { border: 3px solid #000; } html.d-hc .qm-hdr { background: #fff; border-color: #000; } html.d-hc .qm-hdr-title { color: #000; }
-html.d-hc .qm-row { background: #000; } html.d-hc .qm-link { border-left: 2px solid #fff; } html.d-hc .qm-num { color: #000; } html.d-hc .qm-search, html.d-hc .lrow-copy, html.d-hc .qm-barbtn { border: 2px solid #000; color: #000; background: #fff; }
+html.d-hc .qm-row, html.d-hc .qm-row--full { background: #000; } html.d-hc .qm-link { border-left: 2px solid #fff; } html.d-hc .qm-num { color: #000; } html.d-hc .qm-search, html.d-hc .lrow-copy, html.d-hc .qm-barbtn { border: 2px solid #000; color: #000; background: #fff; }
 @media (forced-colors: active) { .qm-panel, .qm-row, .qm-link, .qm-hbtn, .qm-barbtn, .lrow-copy { border: 1px solid ButtonText; } .is-copied { forced-color-adjust: none; } }
 </style>
   <script>/* BinCloud Tutorial: display options (the "Aa Display" button and panel).
@@ -5200,14 +5205,20 @@ html.d-hc .qm-row { background: #000; } html.d-hc .qm-link { border-left: 2px so
       html = lessonsOf(cur).map(function (i, j) { return lessonRow(i, (list.indexOf(cur) + 1) + '.' + (j + 1), d); }).join('') + (cur.pdf || []).map(function (x) { return pdfRow(PDF[x]); }).join('');
     } else {
       $('qmTitle').textContent = 'What would you like to do?';
-      html = list.map(function (c, k) { return row({ open: '<button type="button" class="qm-item" data-choice="' + c.id + '">', close: '</button>', num: k + 1, title: c.title, blurb: c.blurb, copy: 'index.html#' + v + '-' + c.id }); }).join('') + pdfRow(BOOK[v]);
+      html = list.map(function (c, k) { return row({ open: '<button type="button" class="qm-item" data-choice="' + c.id + '">', close: '</button>', num: k + 1, title: c.title, blurb: c.blurb, copy: 'index.html#' + v + '-' + c.id }); }).join('');
     }
     body.innerHTML = html;
     return 0;
   }
+  /* the whole guide of the view, always in sight at the bottom of the box */
+  function drawFull() {
+    var v = viewNow(), n = v === 'feedview' ? 'FeedView' : 'BinView', on = 'index.html#' + v, pdf = BOOK[v].href;
+    function line(href, ext, label, name) { return '<div class="qm-row qm-row--full"><a class="qm-item" href=' + Q + esc(href) + Q + (ext ? ' target="_blank" rel="noopener"' : ' data-top') + '><span class="qm-item-text"><span class="qm-item-title">' + label + '</span></span></a>' + copyBtn(ext ? pdf : on, name, 'qm-link', 'Copy link') + '</div>'; }
+    $('qmFullGuide').innerHTML = line('#' + v, false, 'Full ' + n + ' guide, online', 'full ' + n + ' guide, online') + line(fullUrl(pdf), true, 'Full ' + n + ' guide, PDF', 'full ' + n + ' guide, PDF');
+  }
   function open(choiceId) {   // called by guide.js when the menu page shows
     cur = choiceId ? choice(viewNow(), choiceId) : null; query = ''; $('qmSearch').value = '';
-    draw(); $('qmBody').scrollTop = 0;
+    draw(); drawFull(); $('qmBody').scrollTop = 0;
     [].slice.call(document.querySelectorAll('[data-menu-img]')).forEach(function (m) { m.classList.toggle('hidden', m.getAttribute('data-menu-img') !== viewNow()); });
   }
   function focusFirst() { var f = $('qmBody').querySelector('.qm-item'); if (f) f.focus({ preventScroll: true }); }
@@ -5223,6 +5234,7 @@ html.d-hc .qm-row { background: #000; } html.d-hc .qm-link { border-left: 2px so
       if (c) { cur = choice(viewNow(), c.getAttribute('data-choice')); draw(); $('qmBody').scrollTop = 0; focusFirst(); }
       else if (l) T().start(+l.getAttribute('data-lesson'), false);
     });
+    $('qmFullGuide').addEventListener('click', function (e) { if (e.target.closest('[data-top]')) { e.preventDefault(); cur = null; query = ''; $('qmSearch').value = ''; draw(); focusFirst(); } });
     $('qmSearch').addEventListener('input', function () { query = this.value; var n = draw(); if (query.trim()) say(n + (n === 1 ? ' guide' : ' guides')); });
     $('qmSearch').addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && query) { e.preventDefault(); query = ''; this.value = ''; draw(); }
