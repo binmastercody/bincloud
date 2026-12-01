@@ -508,6 +508,54 @@ html.d-hc .view-tabs button { color: #000; }
 html.d-hc .view-tabs button[aria-pressed="true"] { background: #000; color: #fff; }
 @media (forced-colors: active) { .view-tabs button { border: 1px solid ButtonText; } .view-tabs button[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; } }
 @media (max-width: 600px) { .lp-head { padding: 2.5rem 0 0; } .view-tabs { max-width: 100%; } .view-tabs button { min-width: 0; padding: 0 1rem; } }
+/* ---------- copy and share (app/share.js) ---------- */
+.sg-acts { display: flex; align-items: center; gap: 6px; }
+.sg-btn { min-height: 2.125rem; padding: 0 .75rem; border: 2px solid #5b3fa6; border-radius: 9px; background: #fff; color: #5b3fa6; font: 700 .8125rem/1.1 'DM Sans', Arial, sans-serif; white-space: nowrap; cursor: pointer; }
+.sg-btn:hover, .sg-btn[aria-expanded=true] { background: #5b3fa6; color: #fff; }
+.sg-btn:focus-visible, .sg-open:focus-visible, .sg-item:focus-visible { outline: 3px solid #312e81; outline-offset: 2px; }
+.sg-btn--more { border-color: #9ca3af; color: #374151; }
+.sg-btn--more:hover, .sg-btn--more[aria-expanded=true] { border-color: #5b3fa6; }
+.sg-btn.is-copied { background: #15803d; border-color: #15803d; color: #fff; }
+.lrow-li { display: flex; align-items: stretch; gap: 8px; }
+.lrow-li > .lrow { flex: 1; min-width: 0; width: auto; }
+.sg-acts--row { flex: none; flex-direction: column; justify-content: center; align-items: stretch; gap: 5px; }
+.sg-acts--row .sg-btn { min-height: 1.875rem; border-width: 1px; }
+.lp-share { display: flex; align-items: center; gap: 14px; }
+.lp-share .lesson-summary { flex: 1; min-width: 0; }
+.sg-open { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 2.5rem; padding: 0 1rem; border: 2px solid #5b3fa6; border-radius: 10px; background: #fff; color: #5b3fa6; font: 700 .9375rem/1 'DM Sans', Arial, sans-serif; cursor: pointer; }
+.sg-open:hover { background: #f0ecfa; }
+.sg-bar { position: fixed; top: 6px; z-index: 2090; display: flex; gap: 6px; }
+.sg-bar.hidden { display: none; }
+.sg-bar .sg-btn { min-height: 2rem; border-width: 1px; border-color: rgba(49,46,129,.28); border-radius: 999px; background: rgba(255,255,255,.95); color: #312e81; box-shadow: 0 2px 10px rgba(0,0,0,.14); }
+.sg-bar .sg-btn:hover, .sg-bar .sg-btn[aria-expanded=true] { background: #fff; color: #5b3fa6; border-color: #5b3fa6; }
+.sg-bar .sg-btn.is-copied { background: #15803d; color: #fff; border-color: #15803d; }
+.sg-narrow { display: none; align-items: center; gap: 6px; }
+.sg-ico { width: 1rem; height: 1rem; }
+.sg-bar.is-tight .sg-btn[data-sg], .sg-bar.is-tight .sg-wide { display: none; }
+.sg-bar.is-tight .sg-narrow { display: inline-flex; }
+.sg-menu { position: fixed; z-index: 3200; min-width: 12rem; padding: 6px; border: 1px solid #d1d5db; border-radius: 12px; background: #fff; box-shadow: 0 16px 40px rgba(20,14,48,.35); }
+.sg-item { display: block; width: 100%; min-height: 2.5rem; padding: 0 .875rem; border: none; border-radius: 8px; background: transparent; color: #1f2937; font: 600 .9375rem/1.2 'DM Sans', Arial, sans-serif; text-align: left; cursor: pointer; }
+.sg-item:hover, .sg-item:focus { background: #f0ecfa; color: #312e81; }
+.sg-dlg { position: fixed; inset: 0; z-index: 3100; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(20,14,48,.55); }
+.sg-card { display: flex; flex-direction: column; width: min(54rem, 100%); max-height: min(46rem, calc(100vh - 40px)); border-radius: 18px; background: #fff; color: #1f2937; overflow: hidden; box-shadow: 0 24px 70px rgba(0,0,0,.45); font-family: 'DM Sans', Arial, sans-serif; }
+.sg-head { flex: none; padding: 1rem 1.25rem .875rem; border-bottom: 1px solid #e5e7eb; background: #faf8ff; }
+.sg-title-row { display: flex; align-items: center; gap: 12px; }
+.sg-title { flex: 1; margin: 0; font: 700 1.375rem/1.2 'Outfit', system-ui, sans-serif; color: #312e81; }
+.sg-search { width: 100%; box-sizing: border-box; min-height: 2.75rem; margin-top: 12px; padding: 0 .875rem; border: 2px solid #c4b5e8; border-radius: 10px; font: 400 1rem/1.2 'DM Sans', Arial, sans-serif; }
+.sg-search:focus { outline: 3px solid #ddd5f3; border-color: #5b3fa6; }
+.sg-list { flex: 1; min-height: 0; overflow: auto; padding: .25rem 1.25rem 1.25rem; }
+.sg-group { margin: 1.125rem 0 .25rem; font: 700 1rem/1.3 'Outfit', system-ui, sans-serif; color: #5b3fa6; }
+.sg-rows { list-style: none; margin: 0; padding: 0; }
+.sg-row { display: flex; align-items: center; gap: 16px; padding: .5rem 0; border-top: 1px solid #eef0f3; }
+.sg-name { flex: 1; min-width: 0; font-weight: 600; line-height: 1.3; }
+.sg-none { padding: 2rem 0; text-align: center; color: #4b5563; }
+@media (max-width: 860px) { .sg-row { flex-direction: column; align-items: stretch; gap: 8px; } .sg-row .sg-btn { flex: 1 1 auto; padding: 0 .4rem; } .lp-share { flex-wrap: wrap; } .lp-share .lesson-summary { flex-basis: 100%; } .sg-open { width: 100%; justify-content: center; } .sg-acts--row [data-sg] { display: none; } }
+html.d-hc .sg-btn, html.d-hc .sg-open, html.d-hc .sg-search { border: 2px solid #000; color: #000; background: #fff; }
+html.d-hc .sg-btn:hover, html.d-hc .sg-btn.is-copied { background: #000; color: #fff; }
+html.d-hc .sg-card, html.d-hc .sg-menu { border: 3px solid #000; }
+html.d-hc .sg-title, html.d-hc .sg-group { color: #000; }
+@media (forced-colors: active) { .sg-btn, .sg-open, .sg-item { border: 1px solid ButtonText; } .sg-btn.is-copied { forced-color-adjust: none; background: Highlight; color: HighlightText; } }
+.lesson-badge { box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 </style>
   <script>/* BinCloud Tutorial: display options (the "Aa Display" button and panel).
  * Loaded in <head> so the saved choice applies before anything draws. Only the guide changes
@@ -5017,6 +5065,212 @@ html.d-hc .view-tabs button[aria-pressed="true"] { background: #000; color: #fff
   if (typeof module !== 'undefined') { module.exports = root.BC_LESSONS; module.exports.all = root.BC_ALL_LESSONS; module.exports.sections = root.BC_SECTIONS; }
 })(typeof window !== 'undefined' ? window : this);
 </script>
+  <script>/* Share a guide: copy links to a lesson and its PDF. Modeled on the eBob Tutorial (app/share.js there).
+ * Every lesson has a guide link (<slug>.html) and a PDF link (pdf/<slug>.pdf, made by tools/build-pdf.mjs).
+ *   lesson rows          Copy PDF, Share
+ *   lesson top bar       Copy link, Copy PDF, More (one Share button when there is no room)
+ *   "Share a guide"      one searchable list of every guide of the view in use, plus the whole guides
+ * Copying is one click: the button says Copied and nothing pops up. Share / More: copy the links, open, download or
+ * email the PDF. Links are always the public site's, so a link copied from a local file works for a customer.
+ */
+(function () {
+  'use strict';
+  var SITE = 'https://binmastercody.github.io/bincloud/';
+  var LESSONS = window.BC_LESSONS || [], SECTIONS = window.BC_SECTIONS || [];
+  var BOOKS = [
+    { id: 'book-user', view: 'binview', title: 'BinCloud User Guide', pdf: 'BinCloud-User-Guide.pdf', guide: 'index.html#lessons' },
+    { id: 'book-feedview', view: 'feedview', title: 'BinCloud FeedView Guide', pdf: 'BinCloud-FeedView-Guide.pdf', guide: 'index.html#feedview' },
+    { id: 'book-strap', view: 'binview', title: 'Strapping Table Guide', pdf: 'BinCloud-Strapping-Table-Guide.pdf' },
+    { id: 'book-dim', view: 'binview', title: 'Dimensions Guide', pdf: 'BinCloud-Dimensions-Guide.pdf' },
+    { id: 'book-alarm', view: 'both', title: 'Alarms, Alerts and Reports Guide', pdf: 'BinCloud-Alarms-Alerts-Reports-Guide.pdf' }
+  ];
+  var ICON = '<svg class="ico sg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M8 8l4-4 4 4"/><path d="M12 4v12"/></svg>';
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function fullUrl(href) { return location.protocol === 'https:' ? new URL(href, location.href.split('#')[0]).href : SITE + href; }
+
+  var ITEMS = {};
+  LESSONS.forEach(function (L) { ITEMS[L.id] = { id: L.id, title: L.title, desc: (L.desc || '') + ' ' + (L.keywords || []).join(' '), guide: L.slug + '.html', pdf: 'pdf/' + L.slug + '.pdf' }; });
+  BOOKS.forEach(function (b) { ITEMS[b.id] = { id: b.id, title: b.title, desc: 'whole guide pdf book', guide: b.guide || null, pdf: b.pdf }; });
+  function groups(view) {
+    var out = [{ title: 'Whole guides', items: BOOKS.filter(function (b) { return b.view === view || b.view === 'both'; }).map(function (b) { return ITEMS[b.id]; }) }];
+    SECTIONS.filter(function (c) { return (c.view || 'binview') === view; }).forEach(function (c) {
+      var it = (c.lessons || []).map(function (id) { return ITEMS[id]; }).filter(Boolean);
+      if (it.length) out.push({ title: c.title, items: it });
+    });
+    return out;
+  }
+  function viewNow() { var t = window.BinCloudTutorial; return (t && t.viewName && t.viewName()) || 'binview'; }
+  function viewLabel() { return viewNow() === 'feedview' ? 'FeedView' : 'BinView'; }
+  function pdfName(it) { return ((/^BinCloud/.test(it.title) ? '' : 'BinCloud - ') + it.title + '.pdf').replace(/[\\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' '); }
+  function linkLines(it) { return (it.guide ? ['Online guide: ' + fullUrl(it.guide)] : []).concat('PDF guide: ' + fullUrl(it.pdf)); }
+  function textFor(it, what) { return what === 'guide' ? fullUrl(it.guide) : what === 'pdf' ? fullUrl(it.pdf) : [it.title].concat(linkLines(it)).join('\r\n'); }
+  /* no instructions in the email: the cursor lands on the empty first line, then the links */
+  function mailtoUrl(it) { return 'mailto:?subject=' + encodeURIComponent('BinCloud guide: ' + it.title.replace(/^BinCloud /, '')) + '&body=' + encodeURIComponent(['', '', it.title].concat(linkLines(it)).join('\r\n')); }
+
+  // ---------- the buttons ----------
+  function btn(it, what, label) { return '<button type="button" class="sg-btn" data-sg="' + what + '" data-sg-id="' + it.id + '" aria-label="' + esc(label + ': ' + it.title) + '">' + label + '</button>'; }
+  function more(it, label) { return '<button type="button" class="sg-btn sg-btn--more" data-share="' + it.id + '" aria-haspopup="menu" aria-expanded="false" aria-label="' + esc('Share: ' + it.title) + '">' + label + '</button>'; }
+  function rowActions(id) { var it = ITEMS[id]; return it ? '<span class="sg-acts sg-acts--row">' + btn(it, 'pdf', 'Copy PDF') + more(it, 'Share') + '</span>' : ''; }
+  function barActions(id) { var it = ITEMS[id]; return it ? btn(it, 'guide', 'Copy link') + btn(it, 'pdf', 'Copy PDF') + more(it, '<span class="sg-wide">More</span><span class="sg-narrow">' + ICON + 'Share</span>') : ''; }
+  function listActions(it) { return '<span class="sg-acts">' + (it.guide ? btn(it, 'guide', 'Copy link') : '') + btn(it, 'pdf', 'Copy PDF') + (it.guide ? btn(it, 'both', 'Copy both') : '') + more(it, 'More') + '</span>'; }
+
+  // ---------- copy ----------
+  var live = null;
+  function say(t) {
+    if (!live) { live = document.createElement('div'); live.className = 'sr-only'; live.setAttribute('role', 'status'); document.body.appendChild(live); }
+    live.textContent = ''; setTimeout(function () { live.textContent = t; }, 30);
+  }
+  function copyText(text) {
+    function legacy() {
+      return new Promise(function (ok, fail) {
+        var was = document.activeElement, ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        var r = false; try { r = document.execCommand('copy'); } catch (e) {}
+        ta.remove(); if (was && was.focus) was.focus({ preventScroll: true });
+        if (r) ok(); else fail();
+      });
+    }
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).catch(legacy);
+    return legacy();
+  }
+  function copyFrom(b, text) {
+    copyText(text).then(function () {
+      if (b.__label == null) { b.__label = b.innerHTML; b.style.minWidth = b.offsetWidth + 'px'; }   // keep the button the same width
+      b.classList.add('is-copied'); b.textContent = 'Copied'; say('Copied');
+      clearTimeout(b.__t);
+      b.__t = setTimeout(function () { b.classList.remove('is-copied'); b.innerHTML = b.__label; b.style.minWidth = ''; b.__label = null; }, 1800);
+    }, function () { window.prompt('Copy this:', text.replace(/\r\n/g, '  ')); });
+  }
+
+  // ---------- open, download, email ----------
+  function clickLink(href, extra) {
+    var a = document.createElement('a'); a.href = href;
+    Object.keys(extra || {}).forEach(function (k) { a.setAttribute(k, extra[k]); });
+    a.style.cssText = 'position:fixed;left:-9999px;top:0'; document.body.appendChild(a); a.click();
+    setTimeout(function () { a.remove(); }, 1000);
+  }
+  function download(it) { clickLink(fullUrl(it.pdf), { download: pdfName(it), target: '_blank', rel: 'noopener' }); }
+  function run(act, id, from) {
+    var it = ITEMS[id]; closeMenu(); if (!it) return;
+    if (act === 'guide' || act === 'pdf' || act === 'both') { try { from.focus({ preventScroll: true }); } catch (e) {} copyFrom(from, textFor(it, act)); return; }
+    if (act === 'open') { window.open(fullUrl(it.pdf), '_blank', 'noopener'); return; }
+    if (act === 'download') { download(it); return; }
+    clickLink(mailtoUrl(it));
+  }
+
+  // ---------- Share / More menu ----------
+  var menu = null, opener = null;
+  function closeMenu() {
+    if (menu) { menu.remove(); menu = null; }
+    [].slice.call(document.querySelectorAll('[data-share][aria-expanded=true]')).forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+  }
+  function openMenu(b) {
+    closeMenu();
+    var id = b.getAttribute('data-share'), it = ITEMS[id]; if (!it) return;
+    opener = b; b.setAttribute('aria-expanded', 'true');
+    menu = document.createElement('div');
+    menu.className = 'sg-menu'; menu.setAttribute('role', 'menu'); menu.setAttribute('aria-label', 'Share: ' + it.title);
+    // the copy buttons already beside this one are not repeated
+    var shown = [].slice.call(b.parentNode.querySelectorAll('[data-sg]')).filter(function (x) { return x.offsetWidth > 0; }).map(function (x) { return x.getAttribute('data-sg'); });
+    var list = (it.guide ? [['guide', 'Copy link']] : []).concat([['pdf', 'Copy PDF link']], it.guide ? [['both', 'Copy both links']] : [], [['open', 'Open PDF'], ['download', 'Download PDF'], ['email', 'Email the links']])
+      .filter(function (x) { return shown.indexOf(x[0]) < 0; });
+    menu.innerHTML = list.map(function (x) { return '<button type="button" class="sg-item" role="menuitem" data-act="' + x[0] + '">' + x[1] + '</button>'; }).join('');
+    document.body.appendChild(menu);
+    var r = b.getBoundingClientRect(), mw = menu.offsetWidth, mh = menu.offsetHeight, top = r.bottom + 6;
+    menu.style.left = Math.max(8, Math.min(window.innerWidth - mw - 8, r.right - mw)) + 'px';
+    if (top + mh > window.innerHeight - 8) top = Math.max(8, r.top - mh - 6);
+    menu.style.top = top + 'px';
+    var items = [].slice.call(menu.querySelectorAll('[role=menuitem]'));
+    items[0].focus();
+    menu.addEventListener('click', function (e) { var m = e.target.closest('[data-act]'); if (m) run(m.getAttribute('data-act'), id, b); });
+    menu.addEventListener('keydown', function (e) {
+      var i = items.indexOf(document.activeElement), n = items.length; e.stopPropagation();
+      if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % n].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + n) % n].focus(); }
+      else if (e.key === 'Home') { e.preventDefault(); items[0].focus(); }
+      else if (e.key === 'End') { e.preventDefault(); items[n - 1].focus(); }
+      else if (e.key === 'Tab') { closeMenu(); b.focus(); }
+      else if (e.key === 'Escape') { e.preventDefault(); closeMenu(); b.focus(); }
+    });
+  }
+
+  // ---------- Share a guide: every guide in one searchable list ----------
+  var dlg = null, dlgOpener = null;
+  function results(q) {
+    var words = q.toLowerCase().split(/\s+/).filter(Boolean), n = 0;
+    var html = groups(viewNow()).map(function (g) {
+      var hits = g.items.filter(function (it) { var hay = (it.title + ' ' + it.desc + ' ' + g.title).toLowerCase(); return words.every(function (w) { return hay.indexOf(w) >= 0; }); });
+      n += hits.length;
+      return hits.length ? '<h3 class="sg-group">' + esc(g.title) + '</h3><ul class="sg-rows">' + hits.map(function (it) { return '<li class="sg-row"><span class="sg-name">' + esc(it.title) + '</span>' + listActions(it) + '</li>'; }).join('') + '</ul>' : '';
+    }).join('');
+    return { n: n, html: html || '<p class="sg-none">No guides match. Try another word.</p>' };
+  }
+  function closeList() { closeMenu(); if (dlg) dlg.remove(); dlg = null; if (dlgOpener) { try { dlgOpener.focus({ preventScroll: true }); } catch (e) {} } }
+  function openList(from) {
+    if (dlg) return;
+    dlgOpener = from || null;
+    dlg = document.createElement('div'); dlg.className = 'sg-dlg';
+    dlg.innerHTML = '<div class="sg-card" role="dialog" aria-modal="true" aria-labelledby="sgTitle"><div class="sg-head"><div class="sg-title-row"><h2 class="sg-title" id="sgTitle">Share a ' + viewLabel() + ' guide</h2><button type="button" class="sg-btn sg-close">Close</button></div>' +
+      '<input type="search" class="sg-search" aria-label="Search guides" placeholder="Search guides" autocomplete="off" spellcheck="false"></div><div class="sg-list" tabindex="-1"></div></div>';
+    document.body.appendChild(dlg);
+    var inp = dlg.querySelector('.sg-search'), list = dlg.querySelector('.sg-list');
+    function draw() { closeMenu(); var s = results(inp.value); list.innerHTML = s.html; list.scrollTop = 0; return s.n; }
+    inp.addEventListener('input', function () { var n = draw(); say(n + (n === 1 ? ' guide' : ' guides')); });
+    list.addEventListener('scroll', closeMenu);
+    dlg.querySelector('.sg-close').addEventListener('click', closeList);
+    dlg.addEventListener('mousedown', function (e) { if (e.target === dlg) closeList(); });
+    dlg.addEventListener('keydown', function (e) {
+      e.stopPropagation();
+      if (e.key === 'Escape') { e.preventDefault(); if (inp.value && document.activeElement === inp) { inp.value = ''; draw(); } else closeList(); return; }
+      if (e.key !== 'Tab') return;
+      var f = [].slice.call(dlg.querySelectorAll('button, input')), a = document.activeElement;
+      if (e.shiftKey && a === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    });
+    draw();
+    setTimeout(function () { inp.focus(); }, 0);
+  }
+
+  // ---------- lesson top bar ----------
+  var bar = null;
+  function showBar(id) {   // called by guide.js when a lesson opens (id) or closes (null)
+    if (!bar) { bar = document.createElement('div'); bar.className = 'sg-bar'; document.body.appendChild(bar); }
+    closeMenu();
+    bar.innerHTML = id ? barActions(id) : '';
+    bar.classList.toggle('hidden', !id);
+    fitBar();
+  }
+  function fitBar() {   // no room beside the lesson name: the buttons fold into one Share button
+    if (!bar || bar.classList.contains('hidden')) return;
+    bar.classList.remove('is-tight');
+    var d = document.getElementById('displayBtn'), n = document.getElementById('lessonBadge');
+    if (d) bar.style.right = Math.round(document.documentElement.clientWidth - d.getBoundingClientRect().left + 8) + 'px';
+    if (!n) return;
+    n.style.maxWidth = '';
+    if (bar.getBoundingClientRect().left < n.getBoundingClientRect().right + 12) {
+      bar.classList.add('is-tight');
+      var room = bar.getBoundingClientRect().left - n.getBoundingClientRect().left - 8;
+      if (n.offsetWidth > room) n.style.maxWidth = Math.max(0, Math.round(room)) + 'px';
+    }
+  }
+  window.addEventListener('resize', function () { setTimeout(fitBar, 0); });
+  if (window.BC_DISPLAY && window.BC_DISPLAY.onChange) window.BC_DISPLAY.onChange(function () { setTimeout(fitBar, 60); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBar);
+
+  document.addEventListener('click', function (e) {
+    var t = e.target; if (!t.closest) return;
+    var c = t.closest('[data-sg]'), m = t.closest('[data-share]'), l = t.closest('[data-sharelist]');
+    if (c) { e.preventDefault(); run(c.getAttribute('data-sg'), c.getAttribute('data-sg-id'), c); return; }
+    if (m) { e.preventDefault(); if (menu && opener === m) closeMenu(); else openMenu(m); return; }
+    if (menu && !t.closest('.sg-menu')) closeMenu();
+    if (l) { e.preventDefault(); openList(l); }
+  });
+  window.addEventListener('scroll', closeMenu, true);
+
+  window.BC_SHARE = { row: rowActions, showBar: showBar, fit: fitBar, url: fullUrl, textFor: textFor, items: ITEMS, mailto: mailtoUrl, pdfName: pdfName };
+})();
+</script>
   <script>/* BinCloud Tutorial: screen viewer + point-and-click guide engine.
  * Screens are static copies of the real BinCloud pages (app/screens.js, made by
  * tools/build.mjs). Nothing here talks to a server.
@@ -5586,7 +5840,7 @@ html.d-hc .view-tabs button[aria-pressed="true"] { background: #000; color: #fff
     if ($('homeWrap')) $('homeWrap').classList.toggle('hidden', view === 'session');
     $('btnBack').classList.toggle('hidden', view !== 'session');
     $('lessonBadge').classList.toggle('hidden', view !== 'session');
-    if (view !== 'session') { cur = null; hidePointer(); $('tutorial').classList.remove('on'); document.body.classList.remove('desk-sidebar'); clearScroll(); }
+    if (view !== 'session') { if (window.BC_SHARE) window.BC_SHARE.showBar(null); cur = null; hidePointer(); $('tutorial').classList.remove('on'); document.body.classList.remove('desk-sidebar'); clearScroll(); }
   }
   // ---------- lesson menu ----------
   var ALL_SECTIONS = window.BC_SECTIONS || [{ id: 'all', title: 'Lessons', blurb: '', icon: 'compass', lessons: LESSONS.map(function (L) { return L.id; }) }];
@@ -5660,7 +5914,7 @@ html.d-hc .view-tabs button[aria-pressed="true"] { background: #000; color: #fff
       (o.sec && c ? '<span class="lrow-sec">' + icon(c.icon, 'ico ico--xs') + esc(c.title) + '</span>' : '') + '</span>' +
       '<span class="lrow-side">' + (o.next ? '<span class="lrow-tag">Next</span>' : '') + (d ? '<span class="lrow-done">' + icon('check', 'ico ico--xs') + 'Done</span>' : '') +
       '<span class="lrow-meta">' + icon('clock', 'ico ico--xs') + esc(metaText(L)) + '</span></span>' +
-      icon('chev', 'ico lrow-go') + '</' + tag + '></li>';
+      icon('chev', 'ico lrow-go') + '</' + tag + '>' + (window.BC_SHARE ? window.BC_SHARE.row(L.id) : '') + '</li>';
   }
   function secHead(c, isOpen, count) {
     return '<h2 class="sec-h"><button type="button" class="sec-head" data-sec-toggle="' + esc(c.id) + '" aria-expanded="' + isOpen + '" aria-controls="sec-' + esc(c.id) + '">' +
@@ -5769,7 +6023,9 @@ html.d-hc .view-tabs button[aria-pressed="true"] { background: #000; color: #fff
     show('session');
     cur = { lesson: i, idx: 0 };
     $('lessonBadge').textContent = LESSONS[i].title;
+    var shareId = LESSONS[i].id;
     renderStep();
+    if (window.BC_SHARE) window.BC_SHARE.showBar(shareId);
     if (!raf) raf = requestAnimationFrame(tick);
   }
   function finish() {
@@ -5867,7 +6123,7 @@ html.d-hc .view-tabs button[aria-pressed="true"] { background: #000; color: #fff
       var m = /lesson=(\d+)/.exec(location.hash); if (m && LESSONS[+m[1] - 1]) start(+m[1] - 1); else if (hashView()) { setView(hashView(), true); openLessonPage(); }
     });
   }
-  window.BinCloudTutorial = { site: SITE, pageOf: pageOf, start: start, state: function () { return cur && { lesson: cur.lesson, idx: cur.idx, step: curStep(), held: !!held }; },
+  window.BinCloudTutorial = { viewName: function () { return VIEW; }, site: SITE, pageOf: pageOf, start: start, state: function () { return cur && { lesson: cur.lesson, idx: cur.idx, step: curStep(), held: !!held }; },
     // used by tools/build-pdf.mjs to photograph each step
     goStep: function (i) { if (!cur) return; cur.idx = Math.max(0, Math.min(i, curLesson().steps.length - 1)); renderStep(); },
     reposition: function () { placePointer(); },
