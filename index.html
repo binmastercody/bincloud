@@ -567,6 +567,27 @@ a.qm-item, a.qm-item:visited { color: #fff; }
 html.d-hc .qm-panel { border: 3px solid #000; } html.d-hc .qm-hdr { background: #fff; border-color: #000; } html.d-hc .qm-hdr-title { color: #000; }
 html.d-hc .qm-row, html.d-hc .qm-row--full { background: #000; } html.d-hc .qm-link { border-left: 2px solid #fff; } html.d-hc .qm-num { color: #000; } html.d-hc .qm-search, html.d-hc .lrow-copy, html.d-hc .qm-barbtn { border: 2px solid #000; color: #000; background: #fff; }
 @media (forced-colors: active) { .qm-panel, .qm-row, .qm-link, .qm-hbtn, .qm-barbtn, .lrow-copy { border: 1px solid ButtonText; } .is-copied { forced-color-adjust: none; } }
+/* ---------- Watch it / Try it yourself (guide.js) ---------- */
+.tut-player { display: flex; align-items: center; flex-wrap: wrap; gap: .375rem; margin-top: .5rem; padding-top: .5rem; border-top: 1px solid rgba(255,255,255,.28); }
+.tut-mode { margin-right: .25rem; font-size: 0.6875rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; opacity: .9; }
+.tut-pbtn { display: inline-flex; align-items: center; gap: .375rem; min-height: 2rem; padding: 0 .625rem; border: 1px solid rgba(255,255,255,.6); border-radius: 8px; background: rgba(255,255,255,.12); color: #fff; font: 700 0.8125rem/1 'DM Sans', Arial, sans-serif; cursor: pointer; }
+.tut-pbtn:hover { background: rgba(255,255,255,.26); }
+.tut-pbtn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.tut-pbtn svg { width: 1rem; height: 1rem; fill: currentColor; }
+.tut-pbtn[data-play="showme"] svg, .tut-pbtn[data-play="try"] svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tut-pbtn--main { margin-left: auto; border-color: #fff; background: #fff; color: var(--purple-ink); }
+.tut-pbtn--main:hover { background: #f0ecfa; }
+.tut-pbtn.is-busy { opacity: .7; cursor: default; }
+.tut-warn.is-ok { color: #15803d; }
+.tut-cursor { position: fixed; left: 0; top: 0; z-index: 1200; width: 28px; height: 28px; margin: -3px 0 0 -5px; pointer-events: none; filter: drop-shadow(0 2px 3px rgba(0,0,0,.5)); }
+.tut-cursor svg { width: 100%; height: 100%; fill: #fff; stroke: #111827; stroke-width: 1.6; stroke-linejoin: round; }
+.tut-cursor.hidden { display: none; }
+.tut-cursor[data-drag]::after { content: attr(data-drag); position: absolute; left: 24px; top: 20px; padding: 3px 9px; border-radius: 6px; background: #312e81; color: #fff; font: 700 12px/1.3 'DM Sans', Arial, sans-serif; white-space: nowrap; }
+.tut-click { position: fixed; z-index: 1199; width: 36px; height: 36px; margin: -18px 0 0 -18px; border: 3px solid #e0201c; border-radius: 50%; pointer-events: none; animation: tut-click-ring .6s ease-out forwards; }
+@keyframes tut-click-ring { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.7); opacity: 0; } }
+html.tut-watch .tut-pointer { visibility: hidden; }
+html.d-hc .tut-pbtn { background: #000; border: 2px solid #fff; color: #fff; } html.d-hc .tut-pbtn--main { background: #fff; color: #000; }
+@media (forced-colors: active) { .tut-pbtn { border: 1px solid ButtonText; } .tut-cursor svg { forced-color-adjust: none; } }
 </style>
   <script>/* BinCloud Tutorial: display options (the "Aa Display" button and panel).
  * Loaded in <head> so the saved choice applies before anything draws. Only the guide changes
@@ -846,6 +867,7 @@ html.d-hc .qm-row, html.d-hc .qm-row--full { background: #000; } html.d-hc .qm-l
     <p class="tut-msg" id="tutMsg"></p>
     <div class="tut-keys hidden" id="tutKeys"></div>
     <p class="tut-warn hidden" id="tutWarn"></p>
+    <div class="tut-player" id="tutPlayer"></div>
     <div class="tut-buttons hidden" id="tutButtons">
       <button type="button" class="tut-continue tut-continue--ghost hidden" id="tutSecondary"></button>
       <button type="button" class="tut-continue" id="tutContinue">Continue</button>
@@ -5608,7 +5630,7 @@ html.d-hc .qm-row, html.d-hc .qm-row--full { background: #000; } html.d-hc .qm-l
     big = D.pointer === 'on' ? 52 / 34 : 1;
     var vw = window.innerWidth, vh = window.innerHeight;
     var side = vw >= 1200 && cur ? Math.round(272 * gs) + 28 : 0;
-    var top = TOP_BAR, bottom = Math.round(176 * gs);
+    var top = TOP_BAR, bottom = Math.round(216 * gs);   // room for the GOAL card with its Watch / Try controls
     scale = Math.min((vw - 32 - side) / W, (vh - top - bottom) / H);
     scale = Math.max(scale, 0.2);
     var host = $('screenHost'), tut = $('tutorial'), sb = $('tsSidebar');
@@ -5789,7 +5811,7 @@ html.d-hc .qm-row, html.d-hc .qm-row--full { background: #000; } html.d-hc .qm-l
     if (st.do === 'info' || st.do === 'done') {
       btns.classList.remove('hidden');
       cont.textContent = st.do === 'done' ? (st.continueLabel || 'Finish lesson') : (st.continueLabel || 'Continue');
-    } else if (st.do === 'type') {
+    } else if (st.do === 'type' && mode !== 'watch') {
       btns.classList.remove('hidden'); cont.classList.add('hidden');
       sec.textContent = 'Type it for me'; sec.classList.remove('hidden');
     }
@@ -5800,10 +5822,12 @@ html.d-hc .qm-row, html.d-hc .qm-row--full { background: #000; } html.d-hc .qm-l
     settle = null;
     revealTarget(true);
     placePointer();
+    $('tutWarn').classList.remove('is-ok');
+    schedule();
   }
 
   function warn(msg) {
-    var w = $('tutWarn'); w.textContent = msg; w.classList.remove('hidden');
+    var w = $('tutWarn'); w.textContent = msg; w.classList.remove('is-ok'); w.classList.remove('hidden');
     var t = $('tutorial'); t.classList.remove('nudge'); void t.offsetWidth; t.classList.add('nudge');
   }
   function next() {
@@ -5846,6 +5870,7 @@ html.d-hc .qm-row, html.d-hc .qm-row--full { background: #000; } html.d-hc .qm-l
 
   function onFrameDown(e) {
     var st = curStep(); if (!st) return;
+    if (mode === 'watch' || demo) { e.preventDefault(); return; }
     if (st.do === 'type' && inTarget(e.target)) return;
     e.preventDefault();
     if (st.do === 'drag' && inTarget(e.target)) {
@@ -5858,6 +5883,7 @@ html.d-hc .qm-row, html.d-hc .qm-row--full { background: #000; } html.d-hc .qm-l
     return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
   }
   function onFrameMove(e) {
+    if (mode === 'watch' || demo) return;
     var hs = curStep();
     if (hs && hs.do === 'hover' && !advancing && !held) {
       if (performance.now() >= hoverArm && nearTarget(e, 3)) {
@@ -5885,6 +5911,8 @@ html.d-hc .qm-row, html.d-hc .qm-row--full { background: #000; } html.d-hc .qm-l
   }
   function onFrameClick(e) {
     var st = curStep(); if (!st) return;
+    if (mode === 'watch') { e.preventDefault(); e.stopPropagation(); pauseWatch('Paused. Press Play to keep watching, or Try it yourself to click along.'); return; }
+    if (demo) { e.preventDefault(); e.stopPropagation(); return; }
     if (held) { e.preventDefault(); e.stopPropagation(); return; }
     if (justDropped) { justDropped = false; e.preventDefault(); e.stopPropagation(); return; }
     if ((st.do === 'drag' && inTarget(e.target)) || (st.do === 'dblclick' && nearTarget(e, 8))) { e.preventDefault(); e.stopPropagation(); return; }
@@ -5899,6 +5927,7 @@ html.d-hc .qm-row, html.d-hc .qm-row--full { background: #000; } html.d-hc .qm-l
   }
   function onFrameKey(e) {
     var st = curStep(); if (!st) return;
+    if (mode === 'watch' || demo) { if (e.key !== 'Tab') e.preventDefault(); return; }
     if (held) { if (e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); next(); } else if (e.key !== 'Tab') e.preventDefault(); return; }
     if (st.do === 'type' && inTarget(e.target)) {
       if (e.key === 'Enter') { e.preventDefault(); checkTyped(true); }
@@ -5926,6 +5955,147 @@ html.d-hc .qm-row, html.d-hc .qm-row--full { background: #000; } html.d-hc .qm-l
     })();
   }
 
+
+  // ---------- Watch it / Try it yourself ----------
+  // Watch: the lesson plays itself. A mouse cursor moves to each circled item, clicks it, types the value or drags it,
+  // and read-only steps wait long enough to read. Back, Pause and Next sit on the GOAL card.
+  // Try it yourself: the learner clicks, as before. Show me plays the current step once with the cursor, then hands back.
+  // The choice is kept in the browser (bincloud-tutorial-mode). Pages driven by test tools start in Try it yourself.
+  var MODE_KEY = 'bincloud-tutorial-mode';
+  var mode = (function () { var m = null; try { m = localStorage.getItem(MODE_KEY); } catch (e) {} return m === 'try' || m === 'watch' ? m : (navigator.webdriver ? 'try' : 'watch'); })();
+  var playing = mode === 'watch', playT = 0, demo = false, ended = false, cursor = null, cxy = null;
+  function setMode(m) {
+    mode = m; try { localStorage.setItem(MODE_KEY, m); } catch (e) {}
+    playing = m === 'watch'; demo = false; ended = false; clearTimeout(playT); hideCursor();
+    if (cur) renderStep(); else updatePlayer();
+  }
+  function cursorEl() {
+    if (!cursor) { cursor = document.createElement('div'); cursor.className = 'tut-cursor hidden'; cursor.setAttribute('aria-hidden', 'true');
+      cursor.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 2.5l7 18.5 2.7-7.8 7.8-2.9z"/></svg>'; document.body.appendChild(cursor); }
+    return cursor;
+  }
+  function hideCursor() { if (cursor) { cursor.classList.add('hidden'); cursor.removeAttribute('data-drag'); } cxy = null; }
+  function later(ms, fn) { clearTimeout(playT); playT = setTimeout(fn, ms); }
+  function moveCursor(x, y, ms, fn) {
+    var c = cursorEl(), quick = disp().motion === 'on';
+    if (!cxy || c.classList.contains('hidden')) {   // first move: come in from below
+      cxy = { x: x - 90, y: Math.min(window.innerHeight - 40, y + 140) };
+      c.style.transition = 'none'; c.style.transform = 'translate(' + cxy.x + 'px,' + cxy.y + 'px)'; c.classList.remove('hidden'); void c.offsetWidth;
+    }
+    var t = quick ? 0 : ms;
+    c.style.transition = t ? 'transform ' + t + 'ms cubic-bezier(.45,0,.2,1)' : 'none';
+    c.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)'; cxy = { x: x, y: y };
+    later(t + 120, fn);
+  }
+  function ripple(x, y) {
+    if (disp().motion === 'on') return;
+    var r = document.createElement('div'); r.className = 'tut-click'; r.style.left = x + 'px'; r.style.top = y + 'px';
+    document.body.appendChild(r); setTimeout(function () { r.remove(); }, 700);
+  }
+  function readMs(st) { var n = String(st.msg || '').length + String(st.title || '').length + String(st.after || '').length; return Math.max(2400, Math.min(9000, 1300 + n * 40)); }
+  function mid(el) { var r = targetRect(el); return r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; }
+  function schedule() {   // after each step is drawn
+    clearTimeout(playT); updatePlayer();
+    if (cur && mode === 'watch' && playing && !ended) later(500, function () { run(false); });
+  }
+  function run(isDemo) {
+    var st = curStep(); if (!st) return;
+    var me = { lesson: cur.lesson, idx: cur.idx };
+    function alive() { return cur && cur.lesson === me.lesson && cur.idx === me.idx && (isDemo ? demo : mode === 'watch' && playing); }
+    function done() { if (isDemo) { demo = false; later(500, hideCursor); var w = $('tutWarn'); w.textContent = 'Your turn.'; w.classList.add('is-ok'); w.classList.remove('hidden'); updatePlayer(); } }
+    if (st.do === 'info' || st.do === 'done') {
+      if (isDemo) { done(); return; }
+      later(readMs(st), function () {
+        if (!alive()) return;
+        if (st.do === 'done') { ended = true; playing = false; updatePlayer(); return; }   // wait on the last step: watch again, try it or finish
+        next();
+      });
+      return;
+    }
+    var n = 0;
+    (function settled() {   // the guide scrolls the item into view first
+      if (!alive()) return;
+      if (settle && n++ < 30) { later(80, settled); return; }
+      var c = mid(); if (!c) { if (isDemo) done(); else next(); return; }
+      later(isDemo ? 200 : Math.min(readMs(st), 4200), function () {   // time to read the card, then act
+        if (!alive()) return;
+        moveCursor(c.x, c.y, 900, function () {
+          if (!alive()) return;
+          if (st.do === 'click' || st.do === 'dblclick') {
+            ripple(c.x, c.y); if (st.do === 'dblclick') setTimeout(function () { ripple(c.x, c.y); }, 170);
+            if (isDemo) { later(700, done); return; }
+            later(450, function () {
+              if (!alive()) return; hidePointer();
+              if (st.do === 'dblclick') { next(); return; }
+              act();
+              if (held) later(readMs({ msg: st.after || '' }) + 600, function () { if (alive()) next(); });   // manual pace: show the result, then go on
+            });
+          } else if (st.do === 'hover') {
+            if (isDemo) { later(900, done); return; }
+            later(700, function () { if (!alive()) return; act(); if (held) later(readMs({ msg: st.after || '' }) + 900, function () { if (alive()) next(); }); });
+          } else if (st.do === 'type') {
+            ripple(c.x, c.y);
+            var f = fieldOf(target), v = String(st.value), i = 0;
+            if (!isDemo) { later(250, function () { if (alive()) typeForMe(); }); return; }
+            if (!f) { done(); return; }
+            f.value = '';
+            (function key() { if (!alive()) return; f.value = v.slice(0, ++i); if (i < v.length) later(70, key); else later(900, function () { f.value = ''; done(); }); })();
+          } else if (st.do === 'drag') {
+            var d = mid(drop); if (!d) { if (isDemo) done(); else next(); return; }
+            cursorEl().setAttribute('data-drag', (target.innerText || '').trim().split('\n')[0] || st.key || '');
+            later(350, function () {
+              moveCursor(d.x, d.y, 1300, function () {
+                cursorEl().removeAttribute('data-drag'); ripple(d.x, d.y);
+                if (isDemo) { later(600, done); return; }
+                if (alive()) later(300, next);
+              });
+            });
+          } else if (!isDemo) next(); else done();
+        });
+      });
+    })();
+  }
+  function showMe() { if (!cur || mode !== 'try' || demo || held) return; demo = true; $('tutWarn').classList.add('hidden'); updatePlayer(); run(true); }
+  function pauseWatch(msg) {
+    if (mode !== 'watch') return;
+    playing = false; clearTimeout(playT); updatePlayer();
+    if (msg) { var w = $('tutWarn'); w.textContent = msg; w.classList.remove('is-ok'); w.classList.remove('hidden'); }
+  }
+  function stepBy(d) {
+    if (!cur) return; var n = curLesson().steps.length, i = Math.max(0, Math.min(n - 1, cur.idx + d));
+    clearTimeout(playT); ended = false; hideCursor();
+    if (i !== cur.idx) { cur.idx = i; renderStep(); } else schedule();
+  }
+  var ICON = { play: '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>', pause: '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',
+    back: '<svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>', fwd: '<svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7-11 7z"/></svg>',
+    eye: '<svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+    hand: '<svg viewBox="0 0 24 24"><path d="M9 11V5a1.5 1.5 0 0 1 3 0v5M12 10V4a1.5 1.5 0 0 1 3 0v6M15 10V6a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.6 13.5a1.5 1.5 0 0 1 2.5-1.6L9 15"/></svg>' };
+  function pbtn(act, icon, label, cls, title) { return '<button type="button" class="tut-pbtn' + (cls ? ' ' + cls : '') + '" data-play="' + act + '"' + (title ? ' title="' + title + '" aria-label="' + title + '"' : '') + '>' + icon + (label ? '<span>' + label + '</span>' : '') + '</button>'; }
+  function updatePlayer() {
+    var el = $('tutPlayer'); if (!el) return;
+    document.documentElement.classList.toggle('tut-watch', mode === 'watch' || demo);
+    if (!cur) { el.innerHTML = ''; return; }
+    if (mode === 'watch') {
+      el.innerHTML = '<span class="tut-mode">Watching</span>' + pbtn('back', ICON.back, '', '', 'Step back') +
+        (ended ? pbtn('again', ICON.play, 'Watch again', '', '') : playing ? pbtn('pause', ICON.pause, 'Pause', '', '') : pbtn('play', ICON.play, 'Play', '', '')) +
+        pbtn('fwd', ICON.fwd, '', '', 'Next step') + pbtn('try', ICON.hand, 'Try it yourself', 'tut-pbtn--main', '');
+    } else {
+      el.innerHTML = '<span class="tut-mode">Your turn</span>' + pbtn('showme', ICON.eye, demo ? 'Showing...' : 'Show me', demo ? 'is-busy' : '', '') + pbtn('watch', ICON.play, 'Watch it', 'tut-pbtn--main', '');
+    }
+  }
+  function onPlayer(e) {
+    var b = e.target.closest('[data-play]'); if (!b) return;
+    var a = b.getAttribute('data-play');
+    if (a === 'pause') pauseWatch();
+    else if (a === 'play') { playing = true; $('tutWarn').classList.add('hidden'); hideCursor(); renderStep(); }
+    else if (a === 'again') { cur.idx = 0; ended = false; playing = true; hideCursor(); renderStep(); }
+    else if (a === 'back') stepBy(-1);
+    else if (a === 'fwd') { if (cur.idx + 1 >= curLesson().steps.length) return; stepBy(1); }
+    else if (a === 'try') setMode('try');
+    else if (a === 'watch') setMode('watch');
+    else if (a === 'showme') showMe();
+  }
+
   // ---------- pages ----------
   function show(view) {
     ['welcomeScreen', 'menuPage', 'lessonPage', 'session'].forEach(function (id) { if ($(id)) $(id).classList.toggle('hidden', id !== view); });
@@ -5933,7 +6103,7 @@ html.d-hc .qm-row, html.d-hc .qm-row--full { background: #000; } html.d-hc .qm-l
     document.body.classList.toggle('on-menu', view === 'menuPage');
     $('btnBack').classList.toggle('hidden', view !== 'session');
     $('lessonBadge').classList.toggle('hidden', view !== 'session');
-    if (view !== 'session') { if (window.BC_MENU) window.BC_MENU.showBar(null); cur = null; hidePointer(); $('tutorial').classList.remove('on'); document.body.classList.remove('desk-sidebar'); clearScroll(); }
+    if (view !== 'session') { clearTimeout(playT); hideCursor(); demo = false; ended = false; if (mode === 'watch') playing = true; if (window.BC_MENU) window.BC_MENU.showBar(null); cur = null; hidePointer(); $('tutorial').classList.remove('on'); document.body.classList.remove('desk-sidebar'); clearScroll(); }
   }
   // ---------- lesson menu ----------
   var ALL_SECTIONS = window.BC_SECTIONS || [{ id: 'all', title: 'Lessons', blurb: '', icon: 'compass', lessons: LESSONS.map(function (L) { return L.id; }) }];
@@ -6122,6 +6292,7 @@ html.d-hc .qm-row, html.d-hc .qm-row--full { background: #000; } html.d-hc .qm-l
     setView(viewOf(secOf(i)), true);
     pathMode = fromPath === true || (fromPath !== false && pathLessons().indexOf(i) >= 0 && pathMode);
     show('session');
+    clearTimeout(playT); hideCursor(); ended = false; demo = false; playing = mode === 'watch';
     cur = { lesson: i, idx: 0 };
     $('lessonBadge').textContent = LESSONS[i].title;
     renderStep();
@@ -6129,6 +6300,7 @@ html.d-hc .qm-row, html.d-hc .qm-row--full { background: #000; } html.d-hc .qm-l
     if (!raf) raf = requestAnimationFrame(tick);
   }
   function finish() {
+    clearTimeout(playT); hideCursor(); ended = false; demo = false; if (mode === 'watch') playing = true;
     var L = curLesson(), i = cur.lesson, d = store.get(); d[L.id] = 1; store.set(d);
     hidePointer(); $('tutorial').classList.remove('on');
     var nextI = -1, label = 'Next lesson', pl = pathLessons();
@@ -6177,7 +6349,8 @@ html.d-hc .qm-row, html.d-hc .qm-row--full { background: #000; } html.d-hc .qm-l
     on('lessonSearchClear', 'click', function () { setQuery(''); sIn.focus(); });
     on('tsList', 'click', function (e) { var b = e.target.closest('[data-lesson]'); if (b && !SITE) start(+b.dataset.lesson, false); });
     on('btnBack', 'click', function (e) { if (SITE) { if (this.tagName !== 'A') go(home()); return; } openMenu(cur ? window.BC_MENU.choiceOf(LESSONS[cur.lesson].id) : ''); });
-    on('tutContinue', 'click', function () { var st = curStep(); if (st && (held || st.do === 'info' || st.do === 'done')) next(); });
+    on('tutPlayer', 'click', onPlayer);
+    on('tutContinue', 'click', function () { if (mode === 'watch' && cur && curStep().do !== 'done') { clearTimeout(playT); next(); return; } var st = curStep(); if (st && (held || st.do === 'info' || st.do === 'done')) next(); });
     on('tutSecondary', 'click', typeForMe);
     on('successNext', 'click', function () {
       var i = +this.dataset.lesson, path = this.dataset.path === '1';
@@ -6227,6 +6400,7 @@ html.d-hc .qm-row, html.d-hc .qm-row--full { background: #000; } html.d-hc .qm-l
   }
   window.BinCloudTutorial = { viewName: function () { return VIEW; }, site: SITE, pageOf: pageOf, start: start, state: function () { return cur && { lesson: cur.lesson, idx: cur.idx, step: curStep(), held: !!held }; },
     // used by tools/build-pdf.mjs to photograph each step
+    mode: function (m) { if (m) setMode(m); return mode; },
     goStep: function (i) { if (!cur) return; cur.idx = Math.max(0, Math.min(i, curLesson().steps.length - 1)); renderStep(); },
     reposition: function () { placePointer(); },
     view: function () { return { scale: scale, scrollMode: scrollMode, settling: !!settle }; } };
