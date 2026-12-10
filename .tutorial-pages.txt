@@ -66,6 +66,7 @@ feedview-user.html
 feedview-role.html
 feedview-support.html
 BinCloud-Alarms-Alerts-Reports-Guide.pdf
+BinCloud-Check-Your-Readings-Guide.pdf
 BinCloud-Dimensions-Guide.pdf
 BinCloud-FeedView-Guide.pdf
 BinCloud-Strapping-Table-Guide.pdf
