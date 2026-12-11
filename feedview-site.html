@@ -5145,7 +5145,7 @@ html.d-hc .tut-pbtn { background: #000; border: 2px solid #fff; color: #fff; } h
       { id: 'start', title: 'Get started', blurb: 'A tour, and your first page.', sections: ['around'], qg: ['dashboard', 'around', 'landing', 'siteview', 'help', 'user', 'role', 'profile', 'settings'] },
       { id: 'setup', title: 'Set up materials and bins', blurb: 'Add a material, then size the bin.', sections: ['setup'], qg: ['material', 'bin', 'groups'], pdf: ['dim'] },
       { id: 'read', title: 'Read my dashboard', blurb: 'Levels, charts and the grid.', sections: ['dashboards'], qg: ['dashboard', 'history', 'siteview', 'columns', 'find', 'export'] },
-      { id: 'alerts', title: 'Alerts and reports', blurb: 'Low level emails, reports by email.', sections: ['reports'], qg: ['alert', 'report', 'notifications', 'export'], pdf: ['alarm'] },
+      { id: 'alerts', title: 'Alerts and reports', blurb: 'Low level emails, reports by email.', sections: ['reports'], qg: ['alert', 'report', 'notifications', 'export'] },
       { id: 'cards', title: 'Change the vessel cards', blurb: 'Units, values and level colors.', sections: ['advanced'], qg: ['cards', 'colors'] },
       { id: 'strapping', title: 'Use a strapping table', blurb: 'Match a bin chart.', sections: ['strap'], pdf: ['strap'] }],
     feedview: [
@@ -5155,10 +5155,11 @@ html.d-hc .tut-pbtn { background: #000; border: 2px solid #fff; color: #fff; } h
       { id: 'grid', title: 'Use the FeedView grid', blurb: 'Columns, notes, colors, export.', sections: ['fv-grid'] },
       { id: 'rations', title: 'Rations, barns and bins', blurb: 'Units, headcount, bin settings.', sections: ['fv-manage', 'fv-bins'], qg: ['fv-assign', 'fv-head', 'fv-finish', 'fv-bin'] },
       { id: 'orders', title: 'Trucks and orders', blurb: 'Feed mills and feed orders.', sections: ['fv-orders'], qg: ['fv-truck', 'fv-mill', 'fv-order'] },
-      { id: 'alerts', title: 'Alerts and reports', blurb: 'Low feed texts, reports by email.', sections: ['fv-alerts', 'fv-reports'], qg: ['alert', 'report', 'fv-used', 'notifications'], pdf: ['alarm'] },
+      { id: 'alerts', title: 'Alerts and reports', blurb: 'Low feed texts, reports by email.', sections: ['fv-alerts', 'fv-reports'], qg: ['alert', 'report', 'fv-used', 'notifications'] },
       { id: 'admin', title: 'Users and settings', blurb: 'Users, roles, settings, help.', sections: ['fv-admin'], qg: ['user', 'role', 'profile', 'settings', 'help'] }]
   };
-  var BOOK = { binview: PDF.user, feedview: PDF.feed };
+  /* the old full-guide PDFs (User, FeedView, Alarms) are archived: the Quick Guides replace them */
+  var ALLQ = 'quick/index.html';
   var Q = '"';
   var svg = function (p) { return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + p + '</svg>'; };
   var CHEV = '<svg class="qm-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>', BACK = svg('<path d="M15 6l-6 6 6 6"/>'), TICK = svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>');
@@ -5257,7 +5258,7 @@ html.d-hc .tut-pbtn { background: #000; border: 2px solid #fff; color: #fff; } h
         });
       });
       var seen = {};
-      [BOOK[v]].concat.apply([BOOK[v]], list.map(function (c) { return (c.pdf || []).map(function (x) { return PDF[x]; }); })).forEach(function (p) {
+      [].concat.apply([], list.map(function (c) { return (c.pdf || []).map(function (x) { return PDF[x]; }); })).forEach(function (p) {
         if (seen[p.href]) return; seen[p.href] = 1;
         if (words.every(function (w) { return p.title.toLowerCase().indexOf(w) >= 0; })) { n++; html += pdfRow(p); }
       });
@@ -5276,9 +5277,9 @@ html.d-hc .tut-pbtn { background: #000; border: 2px solid #fff; color: #fff; } h
   }
   /* the whole guide of the view, always in sight at the bottom of the box */
   function drawFull() {
-    var v = viewNow(), n = v === 'feedview' ? 'FeedView' : 'BinView', on = 'index.html#' + v, pdf = BOOK[v].href;
+    var v = viewNow(), n = v === 'feedview' ? 'FeedView' : 'BinView', on = 'index.html#' + v, pdf = ALLQ;
     function line(href, ext, label, name) { return '<div class="qm-row qm-row--full"><a class="qm-item" href=' + Q + esc(href) + Q + (ext ? ' target="_blank" rel="noopener" data-autocopy="' + esc(pdf) + '"' : ' data-top') + '><span class="qm-item-text"><span class="qm-item-title">' + label + '</span>' + (ext ? '<span class="qm-item-blurb qm-copied">Opened. Link copied.</span>' : '') + '</span></a>' + (ext ? '' : copyBtn(on, name, 'qm-link', 'Copy link')) + '</div>'; }
-    $('qmFullGuide').innerHTML = line('#' + v, false, 'Full ' + n + ' guide, online', 'full ' + n + ' guide, online') + line(fullUrl(pdf), true, 'Full ' + n + ' guide, PDF', 'full ' + n + ' guide, PDF');
+    $('qmFullGuide').innerHTML = line('#' + v, false, 'Full ' + n + ' guide, online', 'full ' + n + ' guide, online') + line(fullUrl(pdf), true, 'All Quick Guides (PDF)', 'all Quick Guides');
   }
   function open(choiceId) {   // called by guide.js when the menu page shows
     cur = choiceId ? choice(viewNow(), choiceId) : null; query = ''; $('qmSearch').value = '';
