@@ -587,6 +587,11 @@ html.d-hc .qm-row, html.d-hc .qm-row--full { background: #000; } html.d-hc .qm-l
 html.tut-watch .tut-pointer { visibility: hidden; }
 html.d-hc .tut-pbtn { background: #000; border: 2px solid #fff; color: #fff; } html.d-hc .tut-pbtn--main { background: #fff; color: #000; }
 @media (forced-colors: active) { .tut-pbtn { border: 1px solid ButtonText; } .tut-cursor svg { forced-color-adjust: none; } }
+/* PDF rows open and copy in one tap: the blurb turns into "Opened. Link copied." for a moment */
+.qm-copied { display: none; color: #bbf7d0; }
+.qm-item.is-copied .qm-copied { display: block; }
+.qm-item.is-copied .qm-item-blurb:not(.qm-copied) { display: none; }
+.qm-row--full .qm-item.is-copied .qm-copied { color: #dcfce7; font-weight: 700; }
 </style>
   <script>/* BinCloud Tutorial: display options (the "Aa Display" button and panel).
  * Loaded in <head> so the saved choice applies before anything draws. Only the guide changes
@@ -5095,24 +5100,63 @@ html.d-hc .tut-pbtn { background: #000; border: 2px solid #fff; color: #fff; } h
     dim: { title: 'Dimensions Guide (PDF)', blurb: 'What to measure on a bin.', href: 'BinCloud-Dimensions-Guide.pdf' },
     alarm: { title: 'Alarms, Alerts and Reports Guide (PDF)', blurb: 'Print or email it.', href: 'BinCloud-Alarms-Alerts-Reports-Guide.pdf' }
   };
-  /* the choices of each view: sections names the BC_SECTIONS whose lessons go in it */
+  /* Quick Guides (dist/quick, from tools/build-quick.mjs): one task each, short steps, every click numbered. Tapping one opens its
+   * phone PDF and copies its link in the same tap: no button to find. */
+  var QG = {
+    "dashboard": ["Read your dashboard", "See how full every bin is, at a glance."],
+    "around": ["Find your way around", "Know where everything is in BinCloud."],
+    "landing": ["Pick the page BinCloud opens to", "Open BinCloud on the page you use most."],
+    "history": ["See a bin's history", "Look at levels, use per day and every reading."],
+    "siteview": ["See every site at once", "Find the sites and bins that need attention."],
+    "report": ["Email a report every week", "Get bin levels by email, on a schedule."],
+    "alert": ["Get a text or email when a bin is low", "Hear about low bins before they run out."],
+    "notifications": ["See the alerts that were sent", "Look back at every alert."],
+    "export": ["Download levels to Excel", "Get the bin list, or past readings, in a file."],
+    "material": ["Add a material", "Tell BinCloud what is in the bins, so it can show weight."],
+    "bin": ["Set up a bin", "Enter the bin size, so BinCloud can work out how much is in it."],
+    "colors": ["Set when a bin turns yellow or red", "Choose the low and high levels for each bin."],
+    "cards": ["Choose what a bin card shows", "Pick the four values on each card."],
+    "groups": ["Show bins together", "Put bins that work as one (tandem bins) on one card."],
+    "columns": ["Change the columns in the list", "Show the columns you need, in your order."],
+    "find": ["Find a bin fast", "Get to one bin in a long list."],
+    "user": ["Add a user", "Give someone their own login."],
+    "role": ["Make a role", "Choose what a group of users may do."],
+    "profile": ["Your profile and password", "Change your password or add your phone."],
+    "settings": ["Account settings", "Settings that apply to every user."],
+    "help": ["Get help", "Find tutorials, news and the support phone."],
+    "fv-read": ["Read your feed bins", "See which bins need feed, and when they run out."],
+    "fv-ration": ["Add a ration", "Add a feed you put in the bins."],
+    "fv-assign": ["Put a ration in bins", "Tell BinCloud which feed is in each bin."],
+    "fv-livestock": ["Add livestock", "Add the kind of animal you feed."],
+    "fv-barn": ["Add a barn", "Add a barn, or a room, and the bins that feed it."],
+    "fv-adfi": ["Add a feed plan (ADFI)", "Enter how much each animal eats per day, week by week."],
+    "fv-feedgroup": ["Start a feedgroup", "Put animals in a barn and track their feed."],
+    "fv-head": ["Change the headcount", "Record death loss, animals sold or a recount."],
+    "fv-finish": ["Finish a feedgroup", "Close the feedgroup when the barn is empty."],
+    "fv-truck": ["Add a truck", "Let BinCloud count how many truckloads fit in each bin."],
+    "fv-mill": ["Add a feed mill", "Add the mill you order from. One time."],
+    "fv-order": ["Order feed", "Send an order to your feed mill."],
+    "fv-used": ["Feed used between two dates", "See how much feed a bin or barn used, day by day."],
+    "fv-bin": ["Change a feed bin", "Change a bin’s name, barn or capacity."]
+  };
+  /* the choices of each view: sections names the BC_SECTIONS whose lessons go in it, qg its Quick Guides (shown first) */
   var CHOICES = {
     binview: [
-      { id: 'start', title: 'Get started', blurb: 'A tour, and your first page.', sections: ['around'] },
-      { id: 'setup', title: 'Set up materials and bins', blurb: 'Add a material, then size the bin.', sections: ['setup'], pdf: ['dim'] },
-      { id: 'read', title: 'Read my dashboard', blurb: 'Levels, charts and the grid.', sections: ['dashboards'] },
-      { id: 'alerts', title: 'Alerts and reports', blurb: 'Low level emails, reports by email.', sections: ['reports'], pdf: ['alarm'] },
-      { id: 'cards', title: 'Change the vessel cards', blurb: 'Units, values and level colors.', sections: ['advanced'] },
+      { id: 'start', title: 'Get started', blurb: 'A tour, and your first page.', sections: ['around'], qg: ['dashboard', 'around', 'landing', 'siteview', 'help', 'user', 'role', 'profile', 'settings'] },
+      { id: 'setup', title: 'Set up materials and bins', blurb: 'Add a material, then size the bin.', sections: ['setup'], qg: ['material', 'bin', 'groups'], pdf: ['dim'] },
+      { id: 'read', title: 'Read my dashboard', blurb: 'Levels, charts and the grid.', sections: ['dashboards'], qg: ['dashboard', 'history', 'siteview', 'columns', 'find', 'export'] },
+      { id: 'alerts', title: 'Alerts and reports', blurb: 'Low level emails, reports by email.', sections: ['reports'], qg: ['alert', 'report', 'notifications', 'export'], pdf: ['alarm'] },
+      { id: 'cards', title: 'Change the vessel cards', blurb: 'Units, values and level colors.', sections: ['advanced'], qg: ['cards', 'colors'] },
       { id: 'strapping', title: 'Use a strapping table', blurb: 'Match a bin chart.', sections: ['strap'], pdf: ['strap'] }],
     feedview: [
-      { id: 'start', title: 'Get started', blurb: 'Quick intro, profile, first page.', sections: ['fv-start'] },
-      { id: 'setup', title: 'Set up FeedView', blurb: 'Rations, barns, ADFI, feedgroups.', sections: ['fv-setup'] },
-      { id: 'read', title: 'Read my feed bins', blurb: 'Cards, charts and days to empty.', sections: ['fv-quick', 'fv-charts', 'fv-views'] },
+      { id: 'start', title: 'Get started', blurb: 'Quick intro, profile, first page.', sections: ['fv-start'], qg: ['fv-read', 'landing', 'profile', 'help'] },
+      { id: 'setup', title: 'Set up FeedView', blurb: 'Rations, barns, ADFI, feedgroups.', sections: ['fv-setup'], qg: ['fv-ration', 'fv-livestock', 'fv-barn', 'fv-adfi', 'fv-feedgroup'] },
+      { id: 'read', title: 'Read my feed bins', blurb: 'Cards, charts and days to empty.', sections: ['fv-quick', 'fv-charts', 'fv-views'], qg: ['fv-read'] },
       { id: 'grid', title: 'Use the FeedView grid', blurb: 'Columns, notes, colors, export.', sections: ['fv-grid'] },
-      { id: 'rations', title: 'Rations, barns and bins', blurb: 'Units, headcount, bin settings.', sections: ['fv-manage', 'fv-bins'] },
-      { id: 'orders', title: 'Trucks and orders', blurb: 'Feed mills and feed orders.', sections: ['fv-orders'] },
-      { id: 'alerts', title: 'Alerts and reports', blurb: 'Low feed texts, reports by email.', sections: ['fv-alerts', 'fv-reports'], pdf: ['alarm'] },
-      { id: 'admin', title: 'Users and settings', blurb: 'Users, roles, settings, help.', sections: ['fv-admin'] }]
+      { id: 'rations', title: 'Rations, barns and bins', blurb: 'Units, headcount, bin settings.', sections: ['fv-manage', 'fv-bins'], qg: ['fv-assign', 'fv-head', 'fv-finish', 'fv-bin'] },
+      { id: 'orders', title: 'Trucks and orders', blurb: 'Feed mills and feed orders.', sections: ['fv-orders'], qg: ['fv-truck', 'fv-mill', 'fv-order'] },
+      { id: 'alerts', title: 'Alerts and reports', blurb: 'Low feed texts, reports by email.', sections: ['fv-alerts', 'fv-reports'], qg: ['alert', 'report', 'fv-used', 'notifications'], pdf: ['alarm'] },
+      { id: 'admin', title: 'Users and settings', blurb: 'Users, roles, settings, help.', sections: ['fv-admin'], qg: ['user', 'role', 'profile', 'settings', 'help'] }]
   };
   var BOOK = { binview: PDF.user, feedview: PDF.feed };
   var Q = '"';
@@ -5165,6 +5209,14 @@ html.d-hc .tut-pbtn { background: #000; border: 2px solid #fff; color: #fff; } h
     var b = e.target.closest && e.target.closest('[data-copy]');
     if (b) { e.preventDefault(); e.stopPropagation(); copyFrom(b); }
   }, true);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-autocopy]');
+    if (!a) return;
+    copyText(fullUrl(a.getAttribute('data-autocopy'))).then(function () {
+      a.classList.add('is-copied'); say('Link copied'); clearTimeout(a.__t);
+      a.__t = setTimeout(function () { a.classList.remove('is-copied'); }, 2500);
+    }, function () {});
+  }, true);
   function copyBtn(href, title, cls, label) { return '<button type="button" class="' + cls + '" data-copy="' + esc(href) + '" aria-label="' + esc('Copy link: ' + title) + '" title="Copy link">' + (label || 'Copy<br>link') + '</button>'; }
   function lessonHref(L) { return L.slug + '.html'; }
 
@@ -5177,7 +5229,13 @@ html.d-hc .tut-pbtn { background: #000; border: 2px solid #fff; color: #fff; } h
     var L = LESSONS[i], site = T().site;
     return row({ open: site ? '<a class="qm-item" href=' + Q + esc(lessonHref(L)) + Q + '>' : '<button type="button" class="qm-item" data-lesson="' + i + '">', close: site ? '</a>' : '</button>', num: num, wide: true, done: !!d[L.id], title: L.title, blurb: L.desc, copy: lessonHref(L) });
   }
-  function pdfRow(p) { return row({ open: '<a class="qm-item" target="_blank" rel="noopener" href=' + Q + esc(fullUrl(p.href)) + Q + '>', close: '</a>', num: 'PDF', wide: true, title: p.title, blurb: p.blurb, copy: p.href }); }
+  /* a PDF row: one tap opens the PDF in a new tab and copies its link (the row says Link copied) */
+  function openRow(href, num, title, blurb) {
+    return '<div class="qm-row"><a class="qm-item" target="_blank" rel="noopener" data-autocopy="' + esc(href) + '" href=' + Q + esc(fullUrl(href)) + Q + '><span class="qm-num qm-num--lesson" aria-hidden="true">' + num + '</span>' +
+      '<span class="qm-item-text"><span class="qm-item-title">' + esc(title) + '</span><span class="qm-item-blurb">' + esc(blurb || '') + '</span><span class="qm-item-blurb qm-copied">Opened. Link copied.</span></span>' + CHEV + '</a></div>';
+  }
+  function pdfRow(p) { return openRow(p.href, 'PDF', p.title, p.blurb); }
+  function qgRow(id) { return QG[id] ? openRow('quick/' + id + '-phone.pdf', 'Quick', QG[id][0], QG[id][1]) : ''; }
 
   // ---------- the box ----------
   var cur = null, query = '';
@@ -5186,7 +5244,12 @@ html.d-hc .tut-pbtn { background: #000; border: 2px solid #fff; color: #fff; } h
     $('qmBack').hidden = !(cur || q);
     if (q) {
       $('qmTitle').textContent = 'Find a guide';
-      var words = q.split(/\s+/), n = 0;
+      var words = q.split(/\s+/), n = 0, qseen = {};
+      list.forEach(function (c) { (c.qg || []).forEach(function (id) {
+        if (qseen[id] || !QG[id]) return; qseen[id] = 1;
+        var hay = (QG[id][0] + ' ' + QG[id][1] + ' ' + c.title).toLowerCase();
+        if (words.every(function (w) { return hay.indexOf(w) >= 0; })) { n++; html += qgRow(id); }
+      }); });
       list.forEach(function (c, k) {
         lessonsOf(c).forEach(function (i, j) {
           var L = LESSONS[i], hay = (L.title + ' ' + (L.desc || '') + ' ' + (L.keywords || []).join(' ') + ' ' + c.title).toLowerCase();
@@ -5203,7 +5266,7 @@ html.d-hc .tut-pbtn { background: #000; border: 2px solid #fff; color: #fff; } h
     }
     if (cur) {
       $('qmTitle').textContent = (list.indexOf(cur) + 1) + '. ' + cur.title;
-      html = lessonsOf(cur).map(function (i, j) { return lessonRow(i, (list.indexOf(cur) + 1) + '.' + (j + 1), d); }).join('') + (cur.pdf || []).map(function (x) { return pdfRow(PDF[x]); }).join('');
+      html = (cur.qg || []).map(qgRow).join('') + lessonsOf(cur).map(function (i, j) { return lessonRow(i, (list.indexOf(cur) + 1) + '.' + (j + 1), d); }).join('') + (cur.pdf || []).map(function (x) { return pdfRow(PDF[x]); }).join('');
     } else {
       $('qmTitle').textContent = 'What would you like to do?';
       html = list.map(function (c, k) { return row({ open: '<button type="button" class="qm-item" data-choice="' + c.id + '">', close: '</button>', num: k + 1, title: c.title, blurb: c.blurb, copy: 'index.html#' + v + '-' + c.id }); }).join('');
@@ -5214,7 +5277,7 @@ html.d-hc .tut-pbtn { background: #000; border: 2px solid #fff; color: #fff; } h
   /* the whole guide of the view, always in sight at the bottom of the box */
   function drawFull() {
     var v = viewNow(), n = v === 'feedview' ? 'FeedView' : 'BinView', on = 'index.html#' + v, pdf = BOOK[v].href;
-    function line(href, ext, label, name) { return '<div class="qm-row qm-row--full"><a class="qm-item" href=' + Q + esc(href) + Q + (ext ? ' target="_blank" rel="noopener"' : ' data-top') + '><span class="qm-item-text"><span class="qm-item-title">' + label + '</span></span></a>' + copyBtn(ext ? pdf : on, name, 'qm-link', 'Copy link') + '</div>'; }
+    function line(href, ext, label, name) { return '<div class="qm-row qm-row--full"><a class="qm-item" href=' + Q + esc(href) + Q + (ext ? ' target="_blank" rel="noopener" data-autocopy="' + esc(pdf) + '"' : ' data-top') + '><span class="qm-item-text"><span class="qm-item-title">' + label + '</span>' + (ext ? '<span class="qm-item-blurb qm-copied">Opened. Link copied.</span>' : '') + '</span></a>' + (ext ? '' : copyBtn(on, name, 'qm-link', 'Copy link')) + '</div>'; }
     $('qmFullGuide').innerHTML = line('#' + v, false, 'Full ' + n + ' guide, online', 'full ' + n + ' guide, online') + line(fullUrl(pdf), true, 'Full ' + n + ' guide, PDF', 'full ' + n + ' guide, PDF');
   }
   function open(choiceId) {   // called by guide.js when the menu page shows
