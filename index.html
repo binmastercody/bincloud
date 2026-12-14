@@ -5226,6 +5226,7 @@ html.d-hc .tut-pbtn { background: #000; border: 2px solid #fff; color: #fff; } h
     "notifications": ["See the alerts that were sent", "Look back at every alert."],
     "export": ["Download levels to Excel", "Get the bin list, or past readings, in a file."],
     "material": ["Add a material", "Tell BinCloud what is in the bins, so it can show weight."],
+    "strap": ["Use a bin chart (strapping table)", "Match BinCloud to the bin maker’s chart."],
     "bin": ["Set up a bin", "Enter the bin size, so BinCloud can work out how much is in it."],
     "colors": ["Set when a bin turns yellow or red", "Choose the low and high levels for each bin."],
     "cards": ["Choose what a bin card shows", "Pick the four values on each card."],
@@ -5256,11 +5257,11 @@ html.d-hc .tut-pbtn { background: #000; border: 2px solid #fff; color: #fff; } h
   var CHOICES = {
     binview: [
       { id: 'start', title: 'Get started', blurb: 'A tour, and your first page.', sections: ['around'], qg: ['dashboard', 'around', 'landing', 'siteview', 'help', 'user', 'role', 'profile', 'settings'] },
-      { id: 'setup', title: 'Set up materials and bins', blurb: 'Add a material, then size the bin.', sections: ['setup'], qg: ['material', 'bin', 'groups'], pdf: ['dim'] },
+      { id: 'setup', title: 'Set up materials and bins', blurb: 'Add a material, then size the bin.', sections: ['setup'], qg: ['material', 'bin', 'groups', 'strap'] },
       { id: 'read', title: 'Read my dashboard', blurb: 'Levels, charts and the grid.', sections: ['dashboards'], qg: ['dashboard', 'history', 'siteview', 'columns', 'find', 'export'] },
       { id: 'alerts', title: 'Alerts and reports', blurb: 'Low level emails, reports by email.', sections: ['reports'], qg: ['alert', 'report', 'notifications', 'export'] },
       { id: 'cards', title: 'Change the vessel cards', blurb: 'Units, values and level colors.', sections: ['advanced'], qg: ['cards', 'colors'] },
-      { id: 'strapping', title: 'Use a strapping table', blurb: 'Match a bin chart.', sections: ['strap'], pdf: ['strap'] }],
+      { id: 'strapping', title: 'Use a strapping table', blurb: 'Match a bin chart.', sections: ['strap'], qg: ['strap'] }],
     feedview: [
       { id: 'start', title: 'Get started', blurb: 'Quick intro, profile, first page.', sections: ['fv-start'], qg: ['fv-read', 'landing', 'profile', 'help'] },
       { id: 'setup', title: 'Set up FeedView', blurb: 'Rations, barns, ADFI, feedgroups.', sections: ['fv-setup'], qg: ['fv-ration', 'fv-livestock', 'fv-barn', 'fv-adfi', 'fv-feedgroup'] },
@@ -5271,7 +5272,7 @@ html.d-hc .tut-pbtn { background: #000; border: 2px solid #fff; color: #fff; } h
       { id: 'alerts', title: 'Alerts and reports', blurb: 'Low feed texts, reports by email.', sections: ['fv-alerts', 'fv-reports'], qg: ['alert', 'report', 'fv-used', 'notifications'] },
       { id: 'admin', title: 'Users and settings', blurb: 'Users, roles, settings, help.', sections: ['fv-admin'], qg: ['user', 'role', 'profile', 'settings', 'help'] }]
   };
-  /* the old full-guide PDFs (User, FeedView, Alarms) are archived: the Quick Guides replace them */
+  /* the old guide PDFs (User, FeedView, Alarms, Dimensions, Strapping) are archived: the Quick Guides replace them */
   var ALLQ = 'quick/index.html';
   var Q = '"';
   var svg = function (p) { return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + p + '</svg>'; };
