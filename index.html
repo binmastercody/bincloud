@@ -5272,8 +5272,8 @@ html.d-hc .tut-pbtn { background: #000; border: 2px solid #fff; color: #fff; } h
       { id: 'alerts', title: 'Alerts and reports', blurb: 'Low feed texts, reports by email.', sections: ['fv-alerts', 'fv-reports'], qg: ['alert', 'report', 'fv-used', 'notifications'] },
       { id: 'admin', title: 'Users and settings', blurb: 'Users, roles, settings, help.', sections: ['fv-admin'], qg: ['user', 'role', 'profile', 'settings', 'help'] }]
   };
-  /* the old guide PDFs (User, FeedView, Alarms, Dimensions, Strapping) are archived: the Quick Guides replace them */
-  var ALLQ = 'quick/index.html';
+  /* the old guide PDFs (User, FeedView, Alarms, Dimensions, Strapping) are archived: the Quick Guides replace them, each one
+   * inside its choice of the box (no separate list page) */
   var Q = '"';
   var svg = function (p) { return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + p + '</svg>'; };
   var CHEV = '<svg class="qm-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>', BACK = svg('<path d="M15 6l-6 6 6 6"/>'), TICK = svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>');
@@ -5391,9 +5391,9 @@ html.d-hc .tut-pbtn { background: #000; border: 2px solid #fff; color: #fff; } h
   }
   /* the whole guide of the view, always in sight at the bottom of the box */
   function drawFull() {
-    var v = viewNow(), n = v === 'feedview' ? 'FeedView' : 'BinView', on = 'index.html#' + v, pdf = ALLQ;
-    function line(href, ext, label, name) { return '<div class="qm-row qm-row--full"><a class="qm-item" href=' + Q + esc(href) + Q + (ext ? ' target="_blank" rel="noopener" data-autocopy="' + esc(pdf) + '"' : ' data-top') + '><span class="qm-item-text"><span class="qm-item-title">' + label + '</span>' + (ext ? '<span class="qm-item-blurb qm-copied">Opened. Link copied.</span>' : '') + '</span></a>' + (ext ? '' : copyBtn(on, name, 'qm-link', 'Copy link')) + '</div>'; }
-    $('qmFullGuide').innerHTML = line('#' + v, false, 'Full ' + n + ' guide, online', 'full ' + n + ' guide, online') + line(fullUrl(pdf), true, 'All Quick Guides (PDF)', 'all Quick Guides');
+    var v = viewNow(), n = v === 'feedview' ? 'FeedView' : 'BinView', on = 'index.html#' + v;
+    var label = 'Full ' + n + ' guide, online';
+    $('qmFullGuide').innerHTML = '<div class="qm-row qm-row--full"><a class="qm-item" href=' + Q + '#' + v + Q + ' data-top><span class="qm-item-text"><span class="qm-item-title">' + label + '</span></span></a>' + copyBtn(on, 'full ' + n + ' guide, online', 'qm-link', 'Copy link') + '</div>';
   }
   function open(choiceId) {   // called by guide.js when the menu page shows
     cur = choiceId ? choice(viewNow(), choiceId) : null; query = ''; $('qmSearch').value = '';
