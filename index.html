@@ -5207,8 +5207,9 @@ html.d-hc .tut-pbtn { background: #000; border: 2px solid #fff; color: #fff; } h
   var SITE = 'https://binmastercody.github.io/bincloud/';
   var LESSONS = window.BC_LESSONS || [], SECTIONS = window.BC_SECTIONS || [];
   var PDF = {
-    user: { title: 'BinCloud User Guide (PDF)', blurb: 'Print or email it.', href: 'BinCloud-User-Guide.pdf' },
-    feed: { title: 'FeedView Guide (PDF)', blurb: 'Print or email it.', href: 'BinCloud-FeedView-Guide.pdf' },
+    /* the full guides: every Quick Guide of the view in one PDF, chapters like this box (tools/build-full.mjs) */
+    binview: { title: 'Full BinView guide (PDF)', blurb: 'Every guide in one file. Print or email it.', href: 'quick/BinCloud-BinView-Guide.pdf' },
+    feedview: { title: 'Full FeedView guide (PDF)', blurb: 'Every guide in one file. Print or email it.', href: 'quick/BinCloud-FeedView-Guide.pdf' },
     strap: { title: 'Strapping Table Guide (PDF)', blurb: 'Print or email it.', href: 'BinCloud-Strapping-Table-Guide.pdf' },
     dim: { title: 'Dimensions Guide (PDF)', blurb: 'What to measure on a bin.', href: 'BinCloud-Dimensions-Guide.pdf' },
     alarm: { title: 'Alarms, Alerts and Reports Guide (PDF)', blurb: 'Print or email it.', href: 'BinCloud-Alarms-Alerts-Reports-Guide.pdf' }
@@ -5376,6 +5377,7 @@ html.d-hc .tut-pbtn { background: #000; border: 2px solid #fff; color: #fff; } h
         if (seen[p.href]) return; seen[p.href] = 1;
         if (words.every(function (w) { return p.title.toLowerCase().indexOf(w) >= 0; })) { n++; html += pdfRow(p); }
       });
+      if (words.every(function (w) { return (PDF[v].title + ' all every whole complete manual print email book').toLowerCase().indexOf(w) >= 0; })) { n++; html += pdfRow(PDF[v]); }
       if (!n) html = '<p class="qm-sub">No guides match. Try another word.</p>';
       body.innerHTML = html; return n;
     }
@@ -5393,7 +5395,8 @@ html.d-hc .tut-pbtn { background: #000; border: 2px solid #fff; color: #fff; } h
   function drawFull() {
     var v = viewNow(), n = v === 'feedview' ? 'FeedView' : 'BinView', on = 'index.html#' + v;
     var label = 'Full ' + n + ' guide, online';
-    $('qmFullGuide').innerHTML = '<div class="qm-row qm-row--full"><a class="qm-item" href=' + Q + '#' + v + Q + ' data-top><span class="qm-item-text"><span class="qm-item-title">' + label + '</span></span></a>' + copyBtn(on, 'full ' + n + ' guide, online', 'qm-link', 'Copy link') + '</div>';
+    $('qmFullGuide').innerHTML = '<div class="qm-row qm-row--full"><a class="qm-item" href=' + Q + '#' + v + Q + ' data-top><span class="qm-item-text"><span class="qm-item-title">' + label + '</span></span></a>' + copyBtn(on, 'full ' + n + ' guide, online', 'qm-link', 'Copy link') + '</div>' +
+      '<div class="qm-row qm-row--full"><a class="qm-item" target="_blank" rel="noopener" data-autocopy="' + esc(PDF[v].href) + '" href=' + Q + esc(fullUrl(PDF[v].href)) + Q + '><span class="qm-item-text"><span class="qm-item-title">' + PDF[v].title + '</span><span class="qm-item-blurb qm-copied">Opened. Link copied.</span></span></a></div>';
   }
   function open(choiceId) {   // called by guide.js when the menu page shows
     cur = choiceId ? choice(viewNow(), choiceId) : null; query = ''; $('qmSearch').value = '';
