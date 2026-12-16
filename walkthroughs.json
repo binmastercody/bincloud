@@ -1,0 +1,696 @@
+{
+  "guide": "BinCloud Guide",
+  "link": "{id}.html",
+  "walkthroughs": [
+    {
+      "id": "getting-around",
+      "title": "Signing in and finding your way around",
+      "kind": "bincloud"
+    },
+    {
+      "id": "landing-page",
+      "title": "Setting your landing page",
+      "kind": "bincloud"
+    },
+    {
+      "id": "vessel-details",
+      "title": "Viewing vessel charts and details",
+      "kind": "bincloud"
+    },
+    {
+      "id": "vessel-cards",
+      "title": "Customizing the vessel cards",
+      "kind": "bincloud"
+    },
+    {
+      "id": "status-icon",
+      "title": "Reading the status icon",
+      "kind": "bincloud"
+    },
+    {
+      "id": "high-level-display",
+      "title": "Using high level display",
+      "kind": "bincloud"
+    },
+    {
+      "id": "binview-grid",
+      "title": "Customizing the BinView grid",
+      "kind": "bincloud"
+    },
+    {
+      "id": "filtering",
+      "title": "Filtering the BinView grid",
+      "kind": "bincloud"
+    },
+    {
+      "id": "materials",
+      "title": "Creating a material",
+      "kind": "bincloud"
+    },
+    {
+      "id": "vessels",
+      "title": "Setting up a vessel",
+      "kind": "bincloud"
+    },
+    {
+      "id": "reports",
+      "title": "Creating a report",
+      "kind": "bincloud"
+    },
+    {
+      "id": "alerts",
+      "title": "Creating an alert",
+      "kind": "bincloud"
+    },
+    {
+      "id": "usage-icon",
+      "title": "Reading the usage icon",
+      "kind": "bincloud"
+    },
+    {
+      "id": "strapping-volume",
+      "title": "Strapping table: Volume (ft3)",
+      "kind": "bincloud"
+    },
+    {
+      "id": "strapping-bushels",
+      "title": "Strapping table: Bushels (bu)",
+      "kind": "bincloud"
+    },
+    {
+      "id": "strapping-pounds",
+      "title": "Strapping table: Pounds (lb)",
+      "kind": "bincloud"
+    },
+    {
+      "id": "feedview-intro",
+      "title": "Quick intro to FeedView",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-profile",
+      "title": "Your profile and password",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-landing",
+      "title": "Pick your first page",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-ration",
+      "title": "Create a ration",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-assign",
+      "title": "Assign a ration to bins",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-livestock",
+      "title": "Add livestock",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-barn",
+      "title": "Add a barn",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-adfi",
+      "title": "Set up an ADFI",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-feedgroup",
+      "title": "Start a feedgroup",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-cards",
+      "title": "Read the cards",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-cardset",
+      "title": "Choose the four values",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-cardchart",
+      "title": "Open a chart or the details",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-group",
+      "title": "Group by farm and barn",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-columns",
+      "title": "Add or remove columns",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-note",
+      "title": "Leave a note",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-gridedit",
+      "title": "Change headcount or ration from the grid",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-colors",
+      "title": "Set the color points",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-filter",
+      "title": "Find one bin, or start over",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-export",
+      "title": "Export or create a report",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-level",
+      "title": "Read the level chart",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-adfipanel",
+      "title": "Days to empty and the ADFI panel",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-use",
+      "title": "See feed used per day",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-readings",
+      "title": "Readings and fill events",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-site",
+      "title": "SiteView",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-over",
+      "title": "OverView",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-units",
+      "title": "Change tons to pounds",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-rationcolor",
+      "title": "Give a ration a color",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-barnbins",
+      "title": "Change the bins of a barn",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-budget",
+      "title": "Add a budget",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-head",
+      "title": "Change the headcount",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-history",
+      "title": "See the history of a feedgroup",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-finish",
+      "title": "Finish a feedgroup",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-truck",
+      "title": "Create a truck",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-loads",
+      "title": "Inbound and Outbound",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-mill",
+      "title": "Add a feed mill",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-order",
+      "title": "Place an order",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-recent",
+      "title": "Follow an order",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-bin",
+      "title": "Change a feed bin",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-log",
+      "title": "See who changed a bin",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-vgroup",
+      "title": "Show bins together",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-low",
+      "title": "Low feed alert",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-rapid",
+      "title": "Feed use alert",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-sensor",
+      "title": "Sensor stopped reading",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-notif",
+      "title": "Read your alerts",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-report",
+      "title": "Email a report on a schedule",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-live",
+      "title": "Feed used between two dates",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-settings",
+      "title": "Account settings",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-user",
+      "title": "Add a user",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-role",
+      "title": "Make a role",
+      "kind": "feedview"
+    },
+    {
+      "id": "feedview-support",
+      "title": "Get help",
+      "kind": "feedview"
+    },
+    {
+      "id": "archive/BinCloud-Alarms-Alerts-Reports-Guide.pdf",
+      "title": "archive/BinCloud-Alarms-Alerts-Reports-Guide.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "BinCloud-Check-Your-Readings-Guide.pdf",
+      "title": "BinCloud-Check-Your-Readings-Guide.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/BinCloud-Dimensions-Guide.pdf",
+      "title": "archive/BinCloud-Dimensions-Guide.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/BinCloud-FeedView-Guide.pdf",
+      "title": "archive/BinCloud-FeedView-Guide.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/BinCloud-Strapping-Table-Guide.pdf",
+      "title": "archive/BinCloud-Strapping-Table-Guide.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/BinCloud-User-Guide.pdf",
+      "title": "archive/BinCloud-User-Guide.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/alerts.pdf",
+      "title": "archive/pdf/alerts.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/binview-grid.pdf",
+      "title": "archive/pdf/binview-grid.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-adfi.pdf",
+      "title": "archive/pdf/feedview-adfi.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-adfipanel.pdf",
+      "title": "archive/pdf/feedview-adfipanel.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-assign.pdf",
+      "title": "archive/pdf/feedview-assign.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-barn.pdf",
+      "title": "archive/pdf/feedview-barn.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-barnbins.pdf",
+      "title": "archive/pdf/feedview-barnbins.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-bin.pdf",
+      "title": "archive/pdf/feedview-bin.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-budget.pdf",
+      "title": "archive/pdf/feedview-budget.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-cardchart.pdf",
+      "title": "archive/pdf/feedview-cardchart.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-cards.pdf",
+      "title": "archive/pdf/feedview-cards.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-cardset.pdf",
+      "title": "archive/pdf/feedview-cardset.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-colors.pdf",
+      "title": "archive/pdf/feedview-colors.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-columns.pdf",
+      "title": "archive/pdf/feedview-columns.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-export.pdf",
+      "title": "archive/pdf/feedview-export.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-feedgroup.pdf",
+      "title": "archive/pdf/feedview-feedgroup.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-filter.pdf",
+      "title": "archive/pdf/feedview-filter.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-finish.pdf",
+      "title": "archive/pdf/feedview-finish.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-gridedit.pdf",
+      "title": "archive/pdf/feedview-gridedit.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-group.pdf",
+      "title": "archive/pdf/feedview-group.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-head.pdf",
+      "title": "archive/pdf/feedview-head.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-history.pdf",
+      "title": "archive/pdf/feedview-history.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-intro.pdf",
+      "title": "archive/pdf/feedview-intro.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-landing.pdf",
+      "title": "archive/pdf/feedview-landing.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-level.pdf",
+      "title": "archive/pdf/feedview-level.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-live.pdf",
+      "title": "archive/pdf/feedview-live.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-livestock.pdf",
+      "title": "archive/pdf/feedview-livestock.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-loads.pdf",
+      "title": "archive/pdf/feedview-loads.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-log.pdf",
+      "title": "archive/pdf/feedview-log.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-low.pdf",
+      "title": "archive/pdf/feedview-low.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-mill.pdf",
+      "title": "archive/pdf/feedview-mill.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-note.pdf",
+      "title": "archive/pdf/feedview-note.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-notif.pdf",
+      "title": "archive/pdf/feedview-notif.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-order.pdf",
+      "title": "archive/pdf/feedview-order.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-over.pdf",
+      "title": "archive/pdf/feedview-over.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-profile.pdf",
+      "title": "archive/pdf/feedview-profile.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-rapid.pdf",
+      "title": "archive/pdf/feedview-rapid.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-ration.pdf",
+      "title": "archive/pdf/feedview-ration.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-rationcolor.pdf",
+      "title": "archive/pdf/feedview-rationcolor.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-readings.pdf",
+      "title": "archive/pdf/feedview-readings.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-recent.pdf",
+      "title": "archive/pdf/feedview-recent.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-report.pdf",
+      "title": "archive/pdf/feedview-report.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-role.pdf",
+      "title": "archive/pdf/feedview-role.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-sensor.pdf",
+      "title": "archive/pdf/feedview-sensor.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-settings.pdf",
+      "title": "archive/pdf/feedview-settings.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-site.pdf",
+      "title": "archive/pdf/feedview-site.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-support.pdf",
+      "title": "archive/pdf/feedview-support.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-truck.pdf",
+      "title": "archive/pdf/feedview-truck.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-units.pdf",
+      "title": "archive/pdf/feedview-units.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-use.pdf",
+      "title": "archive/pdf/feedview-use.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-user.pdf",
+      "title": "archive/pdf/feedview-user.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/feedview-vgroup.pdf",
+      "title": "archive/pdf/feedview-vgroup.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/filtering.pdf",
+      "title": "archive/pdf/filtering.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/getting-around.pdf",
+      "title": "archive/pdf/getting-around.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/high-level-display.pdf",
+      "title": "archive/pdf/high-level-display.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/landing-page.pdf",
+      "title": "archive/pdf/landing-page.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/materials.pdf",
+      "title": "archive/pdf/materials.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/reports.pdf",
+      "title": "archive/pdf/reports.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/status-icon.pdf",
+      "title": "archive/pdf/status-icon.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/strapping-bushels.pdf",
+      "title": "archive/pdf/strapping-bushels.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/strapping-pounds.pdf",
+      "title": "archive/pdf/strapping-pounds.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/strapping-volume.pdf",
+      "title": "archive/pdf/strapping-volume.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/usage-icon.pdf",
+      "title": "archive/pdf/usage-icon.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/vessel-cards.pdf",
+      "title": "archive/pdf/vessel-cards.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/vessel-details.pdf",
+      "title": "archive/pdf/vessel-details.pdf",
+      "kind": "bincloud"
+    },
+    {
+      "id": "archive/pdf/vessels.pdf",
+      "title": "archive/pdf/vessels.pdf",
+      "kind": "bincloud"
+    }
+  ]
+}
